@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Morning — Desayunos Sorpresa & Detalles</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-amber: #D97706;
+      --primary-amber-light: #F59E0B;
+      --primary-amber-pale: #FEF3C7;
+      
+      --dark-slate-900: #0F172A;
+      --dark-slate-800: #1E293B;
+      --dark-slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F8FAFC;
+      
+      --bg-cream: #FDFBF7;
+      --white: #FFFFFF;
+      --success-color: #10B981;
+      --danger-color: #EF4444;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Playfair Display', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-cream);
+      color: var(--dark-slate-800);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==================== BOTONES ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-amber-light), var(--primary-amber));
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.38);
+    }
+
+    .btn-primary-sm {
+      background: var(--primary-amber);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+    }
+    .btn-primary-sm:hover {
+      background: var(--primary-amber-light);
+    }
+
+    .btn-secondary {
+      background: var(--dark-slate-800);
+      color: var(--white);
+    }
+    .btn-secondary:hover {
+      background: var(--dark-slate-900);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--slate-200);
+      color: var(--dark-slate-700);
+    }
+    .btn-outline:hover {
+      background: var(--slate-100);
+    }
+
+    .btn-outline-amber {
+      background: transparent;
+      border-color: var(--primary-amber);
+      color: var(--primary-amber);
+    }
+    .btn-outline-amber:hover {
+      background: var(--primary-amber-pale);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==================== HEADER & MENÚ ==================== */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+      transition: box-shadow 0.3s;
+    }
+
+    .main-header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      font-size: 28px;
+    }
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark-slate-900);
+      display: block;
+      line-height: 1.1;
+    }
+    .brand-motto {
+      font-size: 11px;
+      color: var(--primary-amber);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .main-nav .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark-slate-700);
+      transition: color 0.2s;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary-amber);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--primary-amber);
+      border-radius: 2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+    .menu-toggle .bar {
+      width: 24px;
+      height: 2px;
+      background-color: var(--dark-slate-800);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero-banner {
+      background: radial-gradient(circle at 50% 10%, #FEF3C7 0%, var(--bg-cream) 75%);
+      padding: 70px 20px 60px 20px;
+      text-align: center;
+    }
+    .hero-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      border: 1px solid #FDE68A;
+      color: var(--primary-amber);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 18px;
+    }
+    .hero-heading {
+      font-family: var(--font-heading);
+      font-size: 40px;
+      line-height: 1.2;
+      color: var(--dark-slate-900);
+      margin-bottom: 16px;
+    }
+    .hero-heading .text-amber {
+      color: var(--primary-amber);
+      font-style: italic;
+    }
+    .hero-paragraph {
+      color: var(--slate-500);
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* ==================== CATÁLOGO INTERACTIVO ==================== */
+    .catalog-area {
+      padding: 60px 0;
+    }
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .section-main-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      color: var(--dark-slate-900);
+    }
+
+    .catalog-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .search-box {
+      position: relative;
+      min-width: 280px;
+    }
+    .search-box .icon-search {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      opacity: 0.6;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary-amber);
+    }
+
+    .category-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--dark-slate-800);
+      color: var(--white);
+      border-color: var(--dark-slate-800);
+    }
+
+    .products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card-product {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card-product:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-image-box {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .card-product:hover .card-image-box img {
+      transform: scale(1.05);
+    }
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-product-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark-slate-900);
+      margin-bottom: 6px;
+    }
+    .card-product-desc {
+      font-size: 13px;
+      color: var(--slate-500);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .card-footer-price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--slate-100);
+      padding-top: 12px;
+    }
+    .price-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-amber);
+    }
+
+    /* ==================== FORMULARIO DE SOLICITUD ==================== */
+    .order-form-section {
+      padding: 60px 0;
+      background-color: var(--slate-100);
+    }
+
+    .form-wrapper-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--slate-200);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .form-title-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .form-title-header h2 {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      color: var(--dark-slate-900);
+    }
+    .form-title-header p {
+      color: var(--slate-500);
+      font-size: 14px;
+    }
+
+    .selected-product-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--primary-amber-pale);
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid #FDE68A;
+      margin-bottom: 30px;
+    }
+    .sp-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sp-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sp-meta {
+      flex-grow: 1;
+    }
+    .sp-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-amber);
+    }
+    .sp-meta h3 {
+      font-size: 16px;
+      color: var(--dark-slate-900);
+    }
+    .sp-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-amber);
+    }
+
+    .form-section {
+      border: none;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--slate-100);
+      padding-bottom: 24px;
+    }
+    .section-legend {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark-slate-800);
+      margin-bottom: 16px;
+    }
+
+    .grid-2-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark-slate-700);
+      margin-bottom: 6px;
+    }
+    .required {
+      color: var(--danger-color);
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 4px;
+    }
+    .label-with-counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .char-indicator {
+      font-size: 11px;
+      color: var(--slate-500);
+    }
+
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--dark-slate-800);
+      outline: none;
+      transition: all 0.2s;
+      background-color: var(--white);
+    }
+
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--primary-amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    .form-field input.input-invalid, .form-field select.input-invalid, .form-field textarea.input-invalid {
+      border-color: var(--danger-color) !important;
+      background-color: #FEF2F2;
+    }
+
+    .form-field input.input-valid, .form-field select.input-valid, .form-field textarea.input-valid {
+      border-color: var(--success-color) !important;
+    }
+
+    .feedback-message {
+      font-size: 12px;
+      color: var(--danger-color);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    /* ==================== MODAL DE CONFIRMACIÓN ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalPop 0.3s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      text-align: center;
+      padding: 30px 24px 16px 24px;
+    }
+    .badge-success-icon {
+      width: 52px;
+      height: 52px;
+      background: #DCFCE7;
+      color: var(--success-color);
+      font-size: 26px;
+      font-weight: bold;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px auto;
+      border: 2px solid #86EFAC;
+    }
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      color: var(--dark-slate-900);
+    }
+    .modal-subtitle {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    .modal-body {
+      padding: 16px 28px;
+      border-top: 1px dashed var(--slate-200);
+      border-bottom: 1px dashed var(--slate-200);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+    .sum-label {
+      color: var(--slate-500);
+    }
+    .sum-val {
+      font-weight: 600;
+      color: var(--dark-slate-800);
+    }
+    .sum-total {
+      font-size: 15px;
+      padding-top: 12px;
+    }
+    .sum-total .sum-val {
+      color: var(--primary-amber);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-footer {
+      padding: 18px 24px;
+      background: var(--slate-100);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==================== TABLA ADMIN & CONSULTAS ==================== */
+    .admin-panel-section {
+      padding: 60px 0 80px 0;
+    }
+
+    .table-container-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-100);
+    }
+    .table-search input {
+      padding: 8px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      min-width: 250px;
+      outline: none;
+    }
+    .table-status-select select {
+      padding: 8px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .table-scroll-wrap {
+      overflow-x: auto;
+    }
+    .aura-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    .aura-data-table th {
+      background: var(--white);
+      padding: 12px 16px;
+      color: var(--dark-slate-700);
+      font-weight: 600;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .aura-data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .badge-status {
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-pendiente { background: #FEF3C7; color: #92400E; }
+    .badge-en-preparacion { background: #DBEAFE; color: #1E40AF; }
+    .badge-entregado { background: #DCFCE7; color: #166534; }
+
+    /* ==================== FOOTER ==================== */
+    .main-footer {
+      background: var(--dark-slate-900);
+      color: var(--slate-500);
+      padding: 36px 0;
+      font-size: 13px;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-left h4 {
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== RESPONSIVE DESIGN ==================== */
+    @media (max-width: 992px) {
+      .hero-heading { font-size: 32px; }
+      .grid-2-cols { grid-template-columns: 1fr; }
+      .form-wrapper-card { padding: 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: flex; }
+      
+      .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        border-bottom: 1px solid var(--slate-200);
+        display: none;
+        box-shadow: var(--shadow-md);
+      }
+      .main-nav .nav-list {
+        flex-direction: column;
+        padding: 16px 20px;
+        gap: 12px;
+      }
+      .nav-cta { display: none; }
+      
+      .catalog-controls { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: 100%; }
+      
+      .footer-content { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER Y MENÚ DE NAVEGACIÓN ==================== -->
+  <header class="main-header" id="top-header">
+    <div class="nav-wrapper">
+      <div class="brand">
+        <span class="brand-icon">☀️</span>
+        <div class="brand-info">
+          <span class="brand-title">Aura Morning</span>
+          <span class="brand-motto">Despierta momentos, comparte emociones</span>
+        </div>
+      </div>
+
+      <button type="button" class="menu-toggle" id="btn-toggle-menu" aria-label="Abrir Menú">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="main-nav" id="main-navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#seccion-hero" class="nav-link active">Inicio</a></li>
+          <li class="nav-item"><a href="#seccion-catalogo" class="nav-link">Catálogo</a></li>
+          <li class="nav-item"><a href="#seccion-solicitud" class="nav-link">Solicitar Desayuno</a></li>
+          <li class="nav-item"><a href="#seccion-admin" class="nav-link">Consultas & Pedidos</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#seccion-solicitud" class="btn btn-primary-sm">Pedir Ahora</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-banner" id="seccion-hero">
+    <div class="hero-container">
+      <span class="hero-badge">🎁 Artesanía & Desayunos Sorpresa en Santo Domingo</span>
+      <h1 class="hero-heading">Detalles que llenan el alma desde <span class="text-amber">temprana hora</span></h1>
+      <p class="hero-paragraph">
+        Diseñamos bandejas de desayuno personalizadas con ingredientes seleccionados, flores naturales y notas hechas a mano para celebrar cumpleaños, aniversarios y momentos inolvidables.
+      </p>
+      <div class="hero-buttons">
+        <a href="#seccion-catalogo" class="btn btn-primary">Explorar Catálogo</a>
+        <a href="#seccion-solicitud" class="btn btn-secondary">Formulario de Pedido</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATÁLOGO INTERACTIVO ==================== -->
+  <section class="catalog-area" id="seccion-catalogo">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-main-title">Catálogo de Experiencias</h2>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="search-box">
+          <span class="icon-search">🔎</span>
+          <input type="text" id="filter-search-input" placeholder="Buscar por nombre o ingrediente..." autocomplete="off">
+        </div>
+        <div class="category-filters">
+          <button type="button" class="filter-btn active" data-category="all">Todos</button>
+          <button type="button" class="filter-btn" data-category="romance">Romance & Parejas</button>
+          <button type="button" class="filter-btn" data-category="cumple">Cumpleaños</button>
+          <button type="button" class="filter-btn" data-category="criollo">Tradicional RD</button>
+        </div>
+      </div>
+
+      <div class="products-container" id="products-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FORMULARIO DE SOLICITUD ==================== -->
+  <section class="order-form-section" id="seccion-solicitud">
+    <div class="container">
+      <div class="form-wrapper-card">
+        
+        <div class="form-title-header">
+          <h2>Formulario de Solicitud de Desayuno</h2>
+          <p>Completa los datos del solicitante, destinatario y fecha programada para coordinar tu entrega.</p>
+        </div>
+
+        <div class="selected-product-banner" id="selected-product-box">
+          <div class="sp-thumb">
+            <img id="sp-image" src="img/desayuno-amanecer-romantico.jpg" alt="Bandeja Seleccionada">
+          </div>
+          <div class="sp-meta">
+            <span class="sp-tag">Producto Seleccionado</span>
+            <h3 id="sp-title">Desayuno Amanecer Romántico</h3>
+            <span class="sp-price" id="sp-price">RD$ 1,650.00</span>
+          </div>
+          <button type="button" class="btn btn-outline-amber btn-sm" id="btn-change-product">Cambiar en Catálogo</button>
+        </div>
+
+        <form id="form-breakfast-order" novalidate>
+          <fieldset class="form-section">
+            <legend class="section-legend">1. Datos del Solicitante</legend>
+            
+            <div class="grid-2-cols">
+              <div class="form-field">
+                <label for="txt-cliente-nombre">Nombre y Apellido <span class="required">*</span></label>
+                <input type="text" id="txt-cliente-nombre" name="clienteNombre" placeholder="Ej. Dylan Cabrera" maxlength="100">
+                <div class="feedback-message" id="feed-cliente-nombre"></div>
+              </div>
+
+              <div class="form-field">
+                <label for="txt-cliente-telefono">Teléfono / WhatsApp Dominicano <span class="required">*</span></label>
+                <input type="tel" id="txt-cliente-telefono" name="clienteTelefono" placeholder="(809) 000-0000" maxlength="14">
+                <span class="field-hint">Formatos aceptados: 809, 829 o 849 (10 dígitos).</span>
+                <div class="feedback-message" id="feed-cliente-telefono"></div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="txt-cliente-correo">Correo Electrónico <span class="required">*</span></label>
+              <input type="email" id="txt-cliente-correo" name="clienteCorreo" placeholder="usuario@ejemplo.com" maxlength="100">
+              <div class="feedback-message" id="feed-cliente-correo"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="section-legend">2. Destinatario y Coordenadas de Entrega</legend>
+
+            <div class="grid-2-cols">
+              <div class="form-field">
+                <label for="txt-destinatario-nombre">Nombre de Quien Recibe <span class="required">*</span></label>
+                <input type="text" id="txt-destinatario-nombre" name="destinatarioNombre" placeholder="Ej. Sorainy Caraballo" maxlength="100">
+                <div class="feedback-message" id="feed-destinatario-nombre"></div>
+              </div>
+
+              <div class="form-field">
+                <label for="txt-fecha-entrega">Fecha de Entrega Programada <span class="required">*</span></label>
+                <input type="date" id="txt-fecha-entrega" name="fechaEntrega">
+                <span class="field-hint">Mínimo 24 horas de anticipación.</span>
+                <div class="feedback-message" id="feed-fecha-entrega"></div>
+              </div>
+            </div>
+
+            <div class="grid-2-cols">
+              <div class="form-field">
+                <label for="sel-ocasion">Ocasión Especial</label>
+                <select id="sel-ocasion" name="ocasion">
+                  <option value="Aniversario" selected>Aniversario de Parejas</option>
+                  <option value="Cumpleaños">Cumpleaños</option>
+                  <option value="Día Especial">Día de las Madres / Padres</option>
+                  <option value="Logro">Graduación o Ascenso Laboral</option>
+                  <option value="Sorpresa">Detalle de Agradecimiento</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="txt-direccion">Dirección de Envío</label>
+                <input type="text" id="txt-direccion" name="direccion" placeholder="Sector, Calle, No. Residencia o Edificio" maxlength="250">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <div class="label-with-counter">
+                <label for="txt-mensaje">Dedicatoria para la Tarjeta de Regalo</label>
+                <span class="char-indicator" id="msg-char-counter">0 / 500</span>
+              </div>
+              <textarea id="txt-mensaje" name="mensaje" rows="3" maxlength="500" placeholder="Escribe el mensaje emotivo que imprimiremos en caligrafía dentro del sobre lacrado..."></textarea>
+              <div class="feedback-message" id="feed-mensaje"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="txt-observaciones">Observaciones o Alérgenos</label>
+              <input type="text" id="txt-observaciones" name="observaciones" placeholder="Ej. Sin lácteos en el postre, llamar al llegar" maxlength="300">
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="btn-reset-form">Limpiar Campos</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-order">Registrar Solicitud</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL DE CONFIRMACIÓN ==================== -->
+  <div class="modal-overlay" id="modal-confirmacion">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="badge-success-icon">✓</div>
+        <h3 class="modal-title">¡Solicitud Registrada con Éxito!</h3>
+        <p class="modal-subtitle">Comprobante generado con los detalles de tu pedido</p>
+      </div>
+      <div class="modal-body" id="modal-order-summary"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Imprimir Resumen</button>
+        <button type="button" class="btn btn-primary" id="btn-close-modal">Aceptar y Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN DE CONSULTAS & MONITOREO ==================== -->
+  <section class="admin-panel-section" id="seccion-admin">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-main-title">Consultas de Solicitudes Registradas</h2>
+      </div>
+
+      <div class="table-container-card">
+        <div class="table-toolbar">
+          <div class="table-search">
+            <input type="text" id="search-table-input" placeholder="Filtrar por cliente, teléfono o pedido...">
+          </div>
+          <div class="table-status-select">
+            <select id="select-status-filter">
+              <option value="all">Ver Todos los Estados</option>
+              <option value="Pendiente">Pendientes</option>
+              <option value="En Preparación">En Preparación</option>
+              <option value="Entregado">Entregados</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="aura-data-table" id="table-pedidos">
+            <thead>
+              <tr>
+                <th>No. Pedido</th>
+                <th>Cliente Solicitante</th>
+                <th>Destinatario</th>
+                <th>Desayuno Elegido</th>
+                <th>Fecha Entrega</th>
+                <th>Total (RD$)</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pedidos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <h4>Aura Morning · Desayunos Sorpresa</h4>
+        <p>Desarrollado por Dylan Joniel Cabrera Arias · Santo Domingo, RD</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Nativo en la raíz -->
+  <script src="main.js"></script>
+</body>
+</html>
